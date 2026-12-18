@@ -11,3 +11,12 @@ sinks:
     patterns:
       - "(?i).*(LaravelDatadogHelper|DogStatsd).*"
     tags:
+
+  - id: ThirdParties.SDK.Datadoghq
+    name: Datadoghq
+    filterProperty: "code"
+    domains:
+      - "datadoghq.com"
+    patterns:
+      - '(?is)^\s*(?:\$this\s*->\s*dogStatsD|\$dogStatsD)\s*(?:\?->|->)\s*(?:increment|timing|gauge)\s*\(.*\)\s*$'
+    tags:

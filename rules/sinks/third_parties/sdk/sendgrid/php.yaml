@@ -11,3 +11,12 @@ sinks:
     patterns:
       - "(?i).*(sendgrid|LaravelSendgridDriver).*"
     tags:
+
+  - id: ThirdParties.SDK.Sendgrid
+    name: Sendgrid
+    filterProperty: "code"
+    domains:
+      - "sendgrid.com"
+    patterns:
+      - '(?is)^\s*(?:\$this\s*->\s*sendGridClient|\$sendGridClient)\s*(?:\?->|->)\s*send\s*\(\s*\$[a-z_][a-z0-9_]*\s*\)\s*$'
+    tags:
