@@ -1,0 +1,38 @@
+sinks:
+
+  - id: Leakages.Log.Error
+    name: Log Error
+    patterns:
+      - "(?:os[.])?Logger[.](?:error|fault|critical)(?::.*)?"
+    tags:
+
+  - id: Leakages.Log.Warn
+    name: Log Warn
+    patterns:
+      - "(?:os[.])?Logger[.]warning(?::.*)?"
+    tags:
+
+  - id: Leakages.Log.Debug
+    name: Log Debug
+    patterns:
+      - "(?:os[.])?Logger[.](?:debug|trace)(?::.*)?"
+    tags:
+
+  - id: Leakages.Log.Info
+    name: Log Info
+    patterns:
+      - "(?:os[.])?Logger[.](?:info|notice|log)(?::.*)?"
+    tags:
+
+  - id: Leakages.Log
+    name: Log
+    patterns:
+      - ".*:<global>[.](?:.*[.])?os_log"
+    tags:
+
+  - id: Leakages.Log.Console
+    name: Log Console
+    patterns:
+      - "(?:Swift[.])?(?:print|debugPrint)(?::.*)?"
+      - ".*:<global>[.](?:.*[.])?NSLogv?"
+    tags:
