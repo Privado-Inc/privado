@@ -17,5 +17,5 @@ sinks:
       - icloud.com
     patterns:
       - "(?:CloudKit[.])?(?:CKDatabase|CKContainer[.](?:.*[.])?(?:private|public|shared)CloudDatabase)[.](?:save|delete|modifyRecords|modifyRecordZones|add)"
-      - "(?:CloudKit[.])?CKModifyRecordsOperation"
+      - ".*:<global>[.](?:.*[.])?CKModifyRecordsOperation"
     tags:

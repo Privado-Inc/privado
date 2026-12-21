@@ -8,7 +8,7 @@ sinks:
       - aws.amazon.com
     patterns:
       - "Amplify[.]Storage[.](?:downloadData|downloadFile|list|getURL)"
-      - "(?:AWSS3TransferUtility|AWSS3|S3Client|SotoS3[.]S3)[.](?:.*[.])?(?:downloadData|downloadToURL|getObject|listObjects|listObjectsV2|headObject)"
+      - "(?:AWSS3TransferUtility|AWSS3|S3Client|SotoS3::S3)[.](?:.*[.])?(?:downloadData|downloadToURL|getObject|listObjects|listObjectsV2|headObject)"
     tags:
 
   - id: Storages.AmazonS3.Write
@@ -17,5 +17,5 @@ sinks:
       - aws.amazon.com
     patterns:
       - "Amplify[.]Storage[.](?:uploadData|uploadFile|remove)"
-      - "(?:AWSS3TransferUtility|AWSS3|S3Client|SotoS3[.]S3)[.](?:.*[.])?(?:uploadData|uploadFile|uploadUsingMultiPart|putObject|deleteObject|copyObject|createMultipartUpload|uploadPart)"
+      - "(?:AWSS3TransferUtility|AWSS3|S3Client|SotoS3::S3)[.](?:.*[.])?(?:uploadData|uploadFile|uploadUsingMultiPart|putObject|deleteObject|copyObject|createMultipartUpload|uploadPart)"
     tags:

@@ -49,5 +49,5 @@ sinks:
     patterns:
       - "(?:Swift[.])?(?:print|debugPrint|dump)"
       - ".*:<global>[.](?:.*[.])?(?:print|debugPrint|dump|NSLog|NSLogv)"
-      - "FileHandle[.]standardError[.]write"
+      - "(?:Foundation[.])?FileHandle[.]standard(?:Error|Output)[.]write"
     tags:

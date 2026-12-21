@@ -3,7 +3,7 @@ systemConfig:
   # such as URLSession.shared.data, URLSession.dataTask, AF.request, Session.default.request
   # or MoyaProvider.request.
   - key: apiHttpLibraries
-    value: ^(?:(?:Foundation[.])?URLSession|(?:Alamofire[.])?(?:AF|Session)|Alamofire|(?:Moya[.])?MoyaProvider|(?:Apollo[.])?ApolloClient|(?:AsyncHTTPClient[.])?HTTPClient|(?:Get[.])?APIClient|Siesta[.]Service|(?:Network[.])?NWConnection)(?:[.].*)?
+    value: ^(?:(?:Foundation[.])?URLSession|(?:Alamofire[.])?(?:AF|Session)|Alamofire|(?:Moya[.])?MoyaProvider|(?:Apollo[.])?ApolloClient|(?:AsyncHTTPClient[.])?HTTPClient|(?:Get[.])?APIClient|(?:Network[.])?NWConnection)(?:[.].*)?
 
   - key: apiSinks
     value: (?:data|dataTask|upload|uploadTask|download|downloadTask|bytes|dataTaskPublisher|webSocketTask|streamTask|request|streamRequest|websocketRequest|send|execute|fetch|perform|subscribe|resource|load)
