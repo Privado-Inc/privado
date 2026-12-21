@@ -11,7 +11,10 @@ sinks:
       - "facebook.com"
     patterns:
       - "(?:FBSDKCoreKit[.])?(?:AppEvents|GraphRequest|GraphRequestConnection|ShareDialog|GameRequestDialog|AEMReporter|FBSDK[A-Za-z]+)[.].*"
+      - "(?:FBSDKLoginKit|FacebookLogin)::LoginManager[.].*"
       - "(?:FBSDKLoginKit[.])?LoginManager[.](?:logIn|logOut|reauthorizeDataAccess)(?:[.].*)?"
+      - "(?:FBSDKCoreKit|FacebookCore)::ApplicationDelegate[.].*"
       - "(?:FBSDKCoreKit[.])?ApplicationDelegate[.](?:shared)(?:[.].*)?"
+      - "(?:FBSDKCoreKit|FacebookCore)::Settings[.].*"
       - "(?:FBSDKCoreKit[.])?Settings[.](?:shared)(?:[.].*)?"
     tags:

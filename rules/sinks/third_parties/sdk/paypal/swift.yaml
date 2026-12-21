@@ -11,5 +11,6 @@ sinks:
       - "paypal.com"
     patterns:
       - "(?:PayPal(?:Web|Native)Payments[.])?(?:PayPalWebCheckoutClient|PayPalNativeCheckoutClient|PayPalCheckout|PayPalMobile|Checkout)[.].*"
+      - "(?:CardPayments)::CardClient[.].*"
       - "(?:CardPayments[.])?CardClient[.](?:approveOrder|vault)(?:[.].*)?"
     tags:

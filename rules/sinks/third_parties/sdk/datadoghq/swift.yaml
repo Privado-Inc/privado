@@ -11,6 +11,8 @@ sinks:
       - "datadoghq.com"
     patterns:
       - "(?:Datadog|RUMMonitor|DatadogCore|DatadogRUM|DatadogLogs|DatadogTrace|DatadogSessionReplay|DatadogCrashReporting)[.].*"
+      - "(?:DatadogLogs)::Logger[.].*"
       - "(?:DatadogLogs[.])?Logger[.](?:create)(?:[.].*)?"
+      - "(?:DatadogTrace)::Tracer[.].*"
       - "(?:DatadogTrace[.])?Tracer[.](?:shared)(?:[.].*)?"
     tags:

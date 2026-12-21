@@ -9,7 +9,9 @@ sinks:
     name: Adobe Experience Cloud
     patterns:
       - "(?:AEPCore[.])?(?:MobileCore)[.].*"
+      - "(?:AEPEdge)::Edge[.].*"
       - "(?:AEPEdge[.])?Edge[.](?:sendEvent)(?:[.].*)?"
+      - "(?:AEPUserProfile)::UserProfile[.].*"
       - "(?:AEPUserProfile[.])?UserProfile[.](?:updateUserAttributes|removeUserAttributes)(?:[.].*)?"
       - "(?:ACPCore|ADBMobile)[.].*"
     tags:
@@ -17,6 +19,7 @@ sinks:
   - id: ThirdParties.SDK.Adobe.Analytics
     name: Adobe Analytics
     patterns:
+      - "(?:AEPAnalytics)::Analytics[.].*"
       - "(?:AEPAnalytics[.])?Analytics[.](?:setVisitorIdentifier|getVisitorIdentifier|getTrackingIdentifier|sendQueuedHits|clearQueue)(?:[.].*)?"
       - "(?:ACPAnalytics)[.].*"
     tags:
@@ -24,6 +27,7 @@ sinks:
   - id: ThirdParties.SDK.Adobe.Target
     name: Adobe Target
     patterns:
+      - "(?:AEPTarget)::Target[.].*"
       - "(?:AEPTarget[.])?Target[.](?:retrieveLocationContent|prefetchContent|displayedLocations|clickedLocation|setThirdPartyId|resetExperience|setTntId|setSessionId)(?:[.].*)?"
       - "(?:ACPTarget)[.].*"
     tags:
@@ -31,6 +35,7 @@ sinks:
   - id: ThirdParties.SDK.Adobe.IdentityServices
     name: Adobe Identity Services
     patterns:
+      - "(?:AEPIdentity)::Identity[.].*"
       - "(?:AEPIdentity[.])?Identity[.](?:syncIdentifiers|syncIdentifier|getExperienceCloudId|appendTo|getUrlVariables|getIdentifiers|setAdvertisingIdentifier)(?:[.].*)?"
       - "(?:ACPIdentity)[.].*"
     tags:

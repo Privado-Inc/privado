@@ -8,8 +8,10 @@ sinks:
   - id: ThirdParties.SDK.Microsoft.Azure.AppCenter
     name: Microsoft Azure App Center
     patterns:
-      - "(?:AppCenter[.])?AppCenter[.](?:start|configure|setUserId|userId)(?:[.].*)?"
+      - "(?:AppCenter[.])?(?:AppCenter)[.].*"
+      - "(?:AppCenterAnalytics)::Analytics[.].*"
       - "(?:AppCenterAnalytics[.])?Analytics[.](?:trackEvent)(?:[.].*)?"
+      - "(?:AppCenterCrashes)::Crashes[.].*"
       - "(?:AppCenterCrashes[.])?Crashes[.](?:trackError|generateTestCrash)(?:[.].*)?"
       - "(?:MSAC[A-Za-z]+)[.].*"
     tags:

@@ -10,5 +10,6 @@ sinks:
     domains:
       - "lotame.com"
     patterns:
+      - "(?:LotameDMP)::DMP[.].*"
       - "(?:LotameDMP[.])?DMP[.](?:initialize|addBehavior|sendBehaviorData|getAudienceData)(?:[.].*)?"
     tags:

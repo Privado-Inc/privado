@@ -11,5 +11,6 @@ sinks:
       - "split.io"
     patterns:
       - "(?:Split[.])?(?:DefaultSplitFactoryBuilder|SplitClientConfig)[.].*"
+      - "(?:Split)::SplitClient[.].*"
       - "(?:Split[.])?SplitClient[.](?:track|getTreatment|getTreatments)(?:[.].*)?"
     tags:

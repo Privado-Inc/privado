@@ -12,5 +12,6 @@ sinks:
       - "shopify.in"
     patterns:
       - "(?:MobileBuySDK[.])?(?:Storefront)[.].*"
+      - "(?:MobileBuySDK)::Graph[.].*"
       - "(?:MobileBuySDK[.])?Graph[.](?:Client)(?:[.].*)?"
     tags:

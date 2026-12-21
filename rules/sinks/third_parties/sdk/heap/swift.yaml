@@ -10,5 +10,6 @@ sinks:
     domains:
       - "heap.io"
     patterns:
+      - "(?:HeapSwiftCore)::Heap[.].*"
       - "(?:HeapSwiftCore[.])?Heap[.](?:shared|startRecording|track|identify|addUserProperties|addEventProperties|resetIdentity)(?:[.].*)?"
     tags:

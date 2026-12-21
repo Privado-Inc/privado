@@ -11,5 +11,5 @@ sinks:
       - "pusher.com"
     patterns:
       - "(?:PusherSwift[.])?(?:Pusher|PusherChannel)[.].*"
-      - "(?:PushNotifications[.])?PushNotifications[.](?:shared)(?:[.].*)?"
+      - "(?:PushNotifications[.])?(?:PushNotifications)[.].*"
     tags:

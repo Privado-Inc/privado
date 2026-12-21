@@ -11,5 +11,6 @@ sinks:
       - "salesforce.com"
     patterns:
       - "(?:SalesforceManager|UserAccountManager|SFRestAPI|SmartStore|MobileSync|SFMCSdk|MarketingCloudSDK|SFMarketingCloudSDK)[.].*"
+      - "(?:SalesforceSDKCore)::RestClient[.].*"
       - "(?:SalesforceSDKCore[.])?RestClient[.](?:shared)(?:[.].*)?"
     tags:

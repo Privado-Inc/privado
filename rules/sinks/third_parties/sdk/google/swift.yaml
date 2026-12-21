@@ -10,21 +10,30 @@ sinks:
     domains:
       - "firebase.google.com"
     patterns:
+      - "(?:FirebaseAnalytics|Firebase)::Analytics[.].*"
       - "(?:FirebaseAnalytics[.])?Analytics[.](?:logEvent|setUserID|setUserProperty|setDefaultEventParameters|setAnalyticsCollectionEnabled|setConsent|appInstanceID|resetAnalyticsData|setSessionTimeoutInterval|sessionID|initiateOnDeviceConversionMeasurement|logTransaction|handleEvents|handleOpen|handleUserActivity)(?:[.].*)?"
       - "(?:FirebaseCore[.])?(?:FirebaseApp|FirebaseOptions)[.].*"
+      - "(?:FirebaseAuth|Firebase)::Auth[.].*"
       - "(?:FirebaseAuth[.])?Auth[.](?:auth)(?:[.].*)?"
       - "(?:PhoneAuthProvider|OAuthProvider|GoogleAuthProvider|EmailAuthProvider)[.].*"
+      - "(?:FirebaseRemoteConfig|Firebase)::RemoteConfig[.].*"
       - "(?:FirebaseRemoteConfig[.])?RemoteConfig[.](?:remoteConfig)(?:[.].*)?"
+      - "(?:FirebasePerformance|Firebase)::Performance[.].*"
       - "(?:FirebasePerformance[.])?Performance[.](?:sharedInstance|startTrace)(?:[.].*)?"
+      - "(?:FirebaseInAppMessaging|Firebase)::InAppMessaging[.].*"
       - "(?:FirebaseInAppMessaging[.])?InAppMessaging[.](?:inAppMessaging)(?:[.].*)?"
+      - "(?:FirebaseInstallations|Firebase)::Installations[.].*"
       - "(?:FirebaseInstallations[.])?Installations[.](?:installations)(?:[.].*)?"
+      - "(?:FirebaseFunctions|Firebase)::Functions[.].*"
       - "(?:FirebaseFunctions[.])?Functions[.](?:functions)(?:[.].*)?"
+      - "(?:FirebaseAppCheck|Firebase)::AppCheck[.].*"
       - "(?:FirebaseAppCheck[.])?AppCheck[.](?:appCheck)(?:[.].*)?"
     tags:
 
   - id: ThirdParties.SDK.Google.Crashlytics
     name: Google Crashlytics
     patterns:
+      - "(?:FirebaseCrashlytics|Firebase)::Crashlytics[.].*"
       - "(?:FirebaseCrashlytics[.])?Crashlytics[.](?:crashlytics)(?:[.].*)?"
     tags:
 
@@ -33,6 +42,7 @@ sinks:
     domains:
       - "firebase.google.com"
     patterns:
+      - "(?:FirebaseMessaging|Firebase)::Messaging[.].*"
       - "(?:FirebaseMessaging[.])?Messaging[.](?:messaging)(?:[.].*)?"
     tags:
 
@@ -42,6 +52,7 @@ sinks:
       - "admob.google.com"
     patterns:
       - "(?:GAD[A-Za-z]+)[.].*"
+      - "(?:GoogleMobileAds)::MobileAds[.].*"
       - "(?:GoogleMobileAds[.])?MobileAds[.](?:shared)(?:[.].*)?"
       - "(?:GoogleMobileAds[.])?(?:InterstitialAd|RewardedAd|RewardedInterstitialAd|AppOpenAd|NativeAd|BannerView)[.].*"
     tags:
