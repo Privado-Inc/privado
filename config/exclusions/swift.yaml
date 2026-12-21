@@ -10,6 +10,17 @@ exclusions:
     patterns:
       - "(?i)(.*/)?(Pods|Carthage|DerivedData|SourcePackages|[.]build)/.*"
 
+  - id: Exclusions.Swift.Generated
+    name: Exclude generated Swift code
+    patterns:
+      - "(?i)(.*/)?[^/]*[.]generated[.]swift"
+      - "(.*/)?Generated/[^/]*[.]swift"
+
+  - id: Exclusions.Swift.Manifest
+    name: Exclude Swift package manifests
+    patterns:
+      - "(.*/)?Package(@swift-[0-9.]+)?[.]swift"
+
   - id: Exclusions.Empty
     name: Exclude file which cannot be read
     patterns:

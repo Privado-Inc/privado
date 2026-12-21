@@ -1,38 +1,53 @@
+# Log sinks for Swift.
+#
+# Swift call names carry no module. A logger held in a property is named after the
+# path written in the code (`Self.logger.debug`, `AppDefaults.logger.info`,
+# `logger.error`), or after its type once Core resolves it (`Logger.info`,
+# `Logging.Logger.error`, `XCGLogger.default.warning`). Free functions the frontend
+# cannot resolve, such as `NSLog` or `DDLogError`, are named
+# `<file>:<global>(.<Type>)*.<name>`.
+
 sinks:
 
   - id: Leakages.Log.Error
     name: Log Error
     patterns:
-      - "(?:os[.])?Logger[.](?:error|fault|critical)(?::.*)?"
+      - "(?i)(?:.*[.])?(?:[a-z_]*logger|log|swiftybeaver(?:[.]self)?|xcglogger(?:[.]default)?)[.](?:error|fault|critical|severe|alert|emergency)"
+      - ".*:<global>[.](?:.*[.])?DDLogError"
     tags:
 
   - id: Leakages.Log.Warn
     name: Log Warn
     patterns:
-      - "(?:os[.])?Logger[.]warning(?::.*)?"
+      - "(?i)(?:.*[.])?(?:[a-z_]*logger|log|swiftybeaver(?:[.]self)?|xcglogger(?:[.]default)?)[.](?:warning|warn)"
+      - ".*:<global>[.](?:.*[.])?DDLogWarn"
     tags:
 
   - id: Leakages.Log.Debug
     name: Log Debug
     patterns:
-      - "(?:os[.])?Logger[.](?:debug|trace)(?::.*)?"
+      - "(?i)(?:.*[.])?(?:[a-z_]*logger|log|swiftybeaver(?:[.]self)?|xcglogger(?:[.]default)?)[.](?:debug|trace|verbose)"
+      - ".*:<global>[.](?:.*[.])?DDLog(?:Debug|Verbose)"
     tags:
 
   - id: Leakages.Log.Info
     name: Log Info
     patterns:
-      - "(?:os[.])?Logger[.](?:info|notice|log)(?::.*)?"
+      - "(?i)(?:.*[.])?(?:[a-z_]*logger|log|swiftybeaver(?:[.]self)?|xcglogger(?:[.]default)?)[.](?:info|notice)"
+      - ".*:<global>[.](?:.*[.])?DDLogInfo"
     tags:
 
   - id: Leakages.Log
     name: Log
     patterns:
+      - "(?i)(?:.*[.])?(?:[a-z_]*logger|log)[.]log"
       - ".*:<global>[.](?:.*[.])?os_log"
     tags:
 
   - id: Leakages.Log.Console
     name: Log Console
     patterns:
-      - "(?:Swift[.])?(?:print|debugPrint)(?::.*)?"
-      - ".*:<global>[.](?:.*[.])?NSLogv?"
+      - "(?:Swift[.])?(?:print|debugPrint|dump)"
+      - ".*:<global>[.](?:.*[.])?(?:print|debugPrint|dump|NSLog|NSLogv)"
+      - "FileHandle[.]standardError[.]write"
     tags:
