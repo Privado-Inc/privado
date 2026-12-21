@@ -1,0 +1,79 @@
+#  Sink rule for ThirdParty SDK
+#  The id follows a format : "ThirdParties.SDK.<THIRD_PARTY_ORGANISATION>.<SUB_ORGANISATION_IF_APPLICABLE>"
+#  Swift call names carry no module; these patterns match the vendor's iOS SDK types,
+#  such as `Type.method` or `Type.shared.<returnValue>.method`.
+
+sinks:
+
+  - id: ThirdParties.SDK.Google.Firebase
+    name: Google Firebase
+    domains:
+      - "firebase.google.com"
+    patterns:
+      - "(?:FirebaseAnalytics[.])?Analytics[.](?:logEvent|setUserID|setUserProperty|setDefaultEventParameters|setAnalyticsCollectionEnabled|setConsent|appInstanceID|resetAnalyticsData|setSessionTimeoutInterval|sessionID|initiateOnDeviceConversionMeasurement|logTransaction|handleEvents|handleOpen|handleUserActivity)(?:[.].*)?"
+      - "(?:FirebaseCore[.])?(?:FirebaseApp|FirebaseOptions)[.].*"
+      - "(?:FirebaseAuth[.])?Auth[.](?:auth)(?:[.].*)?"
+      - "(?:PhoneAuthProvider|OAuthProvider|GoogleAuthProvider|EmailAuthProvider)[.].*"
+      - "(?:FirebaseRemoteConfig[.])?RemoteConfig[.](?:remoteConfig)(?:[.].*)?"
+      - "(?:FirebasePerformance[.])?Performance[.](?:sharedInstance|startTrace)(?:[.].*)?"
+      - "(?:FirebaseInAppMessaging[.])?InAppMessaging[.](?:inAppMessaging)(?:[.].*)?"
+      - "(?:FirebaseInstallations[.])?Installations[.](?:installations)(?:[.].*)?"
+      - "(?:FirebaseFunctions[.])?Functions[.](?:functions)(?:[.].*)?"
+      - "(?:FirebaseAppCheck[.])?AppCheck[.](?:appCheck)(?:[.].*)?"
+    tags:
+
+  - id: ThirdParties.SDK.Google.Crashlytics
+    name: Google Crashlytics
+    patterns:
+      - "(?:FirebaseCrashlytics[.])?Crashlytics[.](?:crashlytics)(?:[.].*)?"
+    tags:
+
+  - id: ThirdParties.SDK.Google.Firebase.Messaging
+    name: Google Firebase
+    domains:
+      - "firebase.google.com"
+    patterns:
+      - "(?:FirebaseMessaging[.])?Messaging[.](?:messaging)(?:[.].*)?"
+    tags:
+
+  - id: ThirdParties.SDK.Google.Admob
+    name: Google Admob
+    domains:
+      - "admob.google.com"
+    patterns:
+      - "(?:GAD[A-Za-z]+)[.].*"
+      - "(?:GoogleMobileAds[.])?MobileAds[.](?:shared)(?:[.].*)?"
+      - "(?:GoogleMobileAds[.])?(?:InterstitialAd|RewardedAd|RewardedInterstitialAd|AppOpenAd|NativeAd|BannerView)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Google
+    name: Google
+    domains:
+      - "google.com"
+    patterns:
+      - "(?:GoogleSignIn[.])?(?:GIDSignIn|GIDConfiguration)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Google.Maps
+    name: Google Maps
+    domains:
+      - "maps.google.com"
+    patterns:
+      - "(?:GoogleMaps[.])?(?:GMSServices|GMSPlacesClient|GMSGeocoder|GMSMapView|GMSPanoramaService)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Google.Analytics
+    name: Google Analytics
+    domains:
+      - "analytics.google.com"
+    patterns:
+      - "(?:GAI|GAIDictionaryBuilder|GAITracker)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Google.Drive
+    name: Google Drive
+    domains:
+      - "drive.google.com"
+    patterns:
+      - "(?:GTLRDriveService)[.].*"
+    tags:

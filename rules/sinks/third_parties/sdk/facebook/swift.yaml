@@ -1,0 +1,17 @@
+#  Sink rule for ThirdParty SDK
+#  The id follows a format : "ThirdParties.SDK.<THIRD_PARTY_ORGANISATION>.<SUB_ORGANISATION_IF_APPLICABLE>"
+#  Swift call names carry no module; these patterns match the vendor's iOS SDK types,
+#  such as `Type.method` or `Type.shared.<returnValue>.method`.
+
+sinks:
+
+  - id: ThirdParties.SDK.Facebook
+    name: Facebook
+    domains:
+      - "facebook.com"
+    patterns:
+      - "(?:FBSDKCoreKit[.])?(?:AppEvents|GraphRequest|GraphRequestConnection|ShareDialog|GameRequestDialog|AEMReporter|FBSDK[A-Za-z]+)[.].*"
+      - "(?:FBSDKLoginKit[.])?LoginManager[.](?:logIn|logOut|reauthorizeDataAccess)(?:[.].*)?"
+      - "(?:FBSDKCoreKit[.])?ApplicationDelegate[.](?:shared)(?:[.].*)?"
+      - "(?:FBSDKCoreKit[.])?Settings[.](?:shared)(?:[.].*)?"
+    tags:

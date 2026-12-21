@@ -1,0 +1,15 @@
+#  Sink rule for ThirdParty SDK
+#  The id follows a format : "ThirdParties.SDK.<THIRD_PARTY_ORGANISATION>.<SUB_ORGANISATION_IF_APPLICABLE>"
+#  Swift call names carry no module; these patterns match the vendor's iOS SDK types,
+#  such as `Type.method` or `Type.shared.<returnValue>.method`.
+
+sinks:
+
+  - id: ThirdParties.SDK.Adjust
+    name: Adjust
+    domains:
+      - "adjust.com"
+    patterns:
+      - "Adjust[.](?:initSdk|appDidLaunch|trackEvent|trackAdRevenue|trackAppStoreSubscription|trackSubscription|trackThirdPartySharing|trackMeasurementConsent|addGlobalCallbackParameter|addGlobalPartnerParameter|addSessionCallbackParameter|addSessionPartnerParameter|setPushToken|setPushTokenAsString|setDeviceToken|processDeeplink|appWillOpenUrl|gdprForgetMe|adid|attribution|idfa|requestAppTrackingAuthorization|verifyAppStorePurchase|enable|disable)(?:[.].*)?"
+      - "(?:ADJConfig|ADJEvent|ADJAdRevenue|ADJAppStoreSubscription|ADJThirdPartySharing|ADJDeeplink)[.].*"
+    tags:

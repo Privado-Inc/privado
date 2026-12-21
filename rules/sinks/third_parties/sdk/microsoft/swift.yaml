@@ -1,0 +1,47 @@
+#  Sink rule for ThirdParty SDK
+#  The id follows a format : "ThirdParties.SDK.<THIRD_PARTY_ORGANISATION>.<SUB_ORGANISATION_IF_APPLICABLE>"
+#  Swift call names carry no module; these patterns match the vendor's iOS SDK types,
+#  such as `Type.method` or `Type.shared.<returnValue>.method`.
+
+sinks:
+
+  - id: ThirdParties.SDK.Microsoft.Azure.AppCenter
+    name: Microsoft Azure App Center
+    patterns:
+      - "(?:AppCenter[.])?AppCenter[.](?:start|configure|setUserId|userId)(?:[.].*)?"
+      - "(?:AppCenterAnalytics[.])?Analytics[.](?:trackEvent)(?:[.].*)?"
+      - "(?:AppCenterCrashes[.])?Crashes[.](?:trackError|generateTestCrash)(?:[.].*)?"
+      - "(?:MSAC[A-Za-z]+)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Microsoft.Azure.Identity
+    name: Microsoft Azure Identity
+    patterns:
+      - "(?:MSAL[.])?(?:MSALPublicClientApplication|MSALInteractiveTokenParameters|MSALSilentTokenParameters)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Microsoft.Azure.NotificationHubs
+    name: Microsoft Azure Notification Hubs
+    patterns:
+      - "(?:MSNotificationHub|SBNotificationHub)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Microsoft.Azure.CognitiveServicesSpeech
+    name: Microsoft Azure Cognitive Services Speech
+    patterns:
+      - "(?:SPXSpeechRecognizer|SPXSpeechSynthesizer|SPXSpeechConfiguration|SPXTranslationRecognizer)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Microsoft.Graph
+    name: Microsoft Graph
+    patterns:
+      - "(?:MSClientFactory|MSHTTPClient|MSURLSessionDataTask)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Microsoft.Clarity
+    name: Microsoft Clarity
+    domains:
+      - "clarity.microsoft.com"
+    patterns:
+      - "(?:Clarity[.])?(?:ClaritySDK|ClarityConfig)[.].*"
+    tags:
