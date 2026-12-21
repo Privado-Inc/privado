@@ -1,0 +1,15 @@
+systemConfig:
+  # Swift call names carry no module: an HTTP client call is named after its receiver,
+  # such as URLSession.shared.data, URLSession.dataTask, AF.request, Session.default.request
+  # or MoyaProvider.request.
+  - key: apiHttpLibraries
+    value: ^(?:(?:Foundation[.])?URLSession|(?:Alamofire[.])?(?:AF|Session)|Alamofire|(?:Moya[.])?MoyaProvider|(?:Apollo[.])?ApolloClient|(?:AsyncHTTPClient[.])?HTTPClient|(?:Get[.])?APIClient|Siesta[.]Service|(?:Network[.])?NWConnection)(?:[.].*)?
+
+  - key: apiSinks
+    value: (?:data|dataTask|upload|uploadTask|download|downloadTask|bytes|dataTaskPublisher|webSocketTask|streamTask|request|streamRequest|websocketRequest|send|execute|fetch|perform|subscribe|resource|load)
+
+  - key: ignoredSinks
+    value: (?i).*(?<=dictionary|array|set|json|jsonencoder|jsondecoder).*[.](?:append|insert|updateValue|removeValue|encode|decode).*
+
+  - key: apiIdentifier
+    value: (?i).*((hook|base|auth|prov|endp|install|request|service|gateway|route|resource)(.){0,12}url|(slack|web)(.){0,4}hook|(rest|api|request|service)(.){0,4}(endpoint|gateway|route)).*
