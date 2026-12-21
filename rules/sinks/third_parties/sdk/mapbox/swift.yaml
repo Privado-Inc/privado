@@ -11,6 +11,5 @@ sinks:
       - "mapbox.com"
     patterns:
       - "(?:Mapbox[A-Za-z]*|MGL[A-Za-z]+)[.].*"
-      - "(?:MapboxDirections)::Directions[.].*"
-      - "(?:MapboxDirections[.])?Directions[.](?:shared|calculate)(?:[.].*)?"
+      - "(?:MapboxDirections)::(?:Directions)[.].*"
     tags:

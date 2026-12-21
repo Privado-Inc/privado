@@ -10,11 +10,8 @@ sinks:
     domains:
       - "zendesk.com"
     patterns:
-      - "(?:ZendeskSDK)::Zendesk[.].*"
-      - "(?:ZendeskSDK[.])?Zendesk[.](?:initialize|instance|invalidate)(?:[.].*)?"
+      - "(?:ZendeskSDK)::(?:Zendesk)[.].*"
       - "(?:ZDKZendesk|ZDKCoreLogger)[.].*"
-      - "(?:SupportSDK)::Support[.].*"
-      - "(?:SupportSDK[.])?Support[.](?:initialize|instance)(?:[.].*)?"
-      - "(?:ChatSDK)::Chat[.].*"
-      - "(?:ChatSDK[.])?Chat[.](?:initialize|instance|chatProvider|profileProvider)(?:[.].*)?"
+      - "(?:SupportSDK)::(?:Support)[.].*"
+      - "(?:ChatSDK)::(?:Chat)[.].*"
     tags:

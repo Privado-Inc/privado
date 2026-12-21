@@ -10,7 +10,6 @@ sinks:
     domains:
       - "algolia.com"
     patterns:
-      - "(?:AlgoliaSearchClient)::SearchClient[.].*"
-      - "(?:AlgoliaSearchClient[.])?SearchClient[.](?:index|multipleQueries|multipleBatchObjects|search|saveObject|saveObjects|partialUpdateObject|partialUpdateObjects)(?:[.].*)?"
+      - "(?:AlgoliaSearchClient)::(?:SearchClient)[.].*"
       - "(?:InstantSearch(?:Core)?[.])?(?:HitsSearcher|MultiSearcher|FacetSearcher)[.].*"
     tags:

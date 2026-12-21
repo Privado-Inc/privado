@@ -11,7 +11,7 @@ sinks:
       - "okta.com"
     patterns:
       - "(?:OktaOidc[.])?(?:OktaOidc|OIDAuthState)[.].*"
-      - "(?:WebAuthenticationUI)::WebAuthentication[.].*"
-      - "(?:WebAuthenticationUI[.])?WebAuthentication[.](?:shared|signIn)(?:[.].*)?"
-      - "(?:AuthFoundation[.])?(?:DirectAuthenticationFlow|AuthorizationCodeFlow|DeviceAuthorizationFlow)[.].*"
+      - "(?:WebAuthenticationUI)::(?:WebAuthentication)[.].*"
+      - "(?:OktaOAuth2)::(?:AuthorizationCodeFlow|DeviceAuthorizationFlow)[.].*"
+      - "(?:OktaDirectAuth)::(?:DirectAuthenticationFlow)[.].*"
     tags:

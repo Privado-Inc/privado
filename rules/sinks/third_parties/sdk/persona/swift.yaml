@@ -10,7 +10,6 @@ sinks:
     domains:
       - "persona.ly"
     patterns:
-      - "(?:Persona2)::Inquiry[.].*"
-      - "(?:Persona2[.])?Inquiry[.](?:from)(?:[.].*)?"
+      - "(?:Persona2)::(?:Inquiry)[.].*"
       - "(?:InquiryTemplateBuilder)[.].*"
     tags:

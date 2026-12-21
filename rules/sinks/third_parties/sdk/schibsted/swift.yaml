@@ -10,5 +10,6 @@ sinks:
     domains:
       - "schibsted.com"
     patterns:
-      - "(?:SchibstedAccount[.])?(?:SchibstedAccount|IdentityManager)[.].*"
+      - "(?:SchibstedAccount)[.].*"
+      - "(?:SchibstedAccount)::(?:IdentityManager)[.].*"
     tags:

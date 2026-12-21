@@ -10,6 +10,5 @@ sinks:
     domains:
       - "fullstory.com"
     patterns:
-      - "(?:FullStory)::FS[.].*"
-      - "(?:FullStory[.])?FS[.](?:identify|setUserVars|event|log|page|consent)(?:[.].*)?"
+      - "(?:FullStory)::(?:FS)[.].*"
     tags:

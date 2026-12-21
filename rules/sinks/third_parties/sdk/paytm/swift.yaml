@@ -10,6 +10,5 @@ sinks:
     domains:
       - "paytm.com"
     patterns:
-      - "(?:AppInvokeSDK)::AIHandler[.].*"
-      - "(?:AppInvokeSDK[.])?AIHandler[.](?:openPaytm|setBridgeName)(?:[.].*)?"
+      - "(?:AppInvokeSDK)::(?:AIHandler)[.].*"
     tags:

@@ -11,10 +11,7 @@ sinks:
       - "instabug.com"
     patterns:
       - "(?:Instabug[.])?(?:Instabug)[.].*"
-      - "(?:Instabug)::BugReporting[.].*"
-      - "(?:Instabug[.])?BugReporting[.](?:show|enabled)(?:[.].*)?"
-      - "(?:Instabug)::CrashReporting[.].*"
-      - "(?:Instabug[.])?CrashReporting[.](?:reportError|reportException)(?:[.].*)?"
-      - "(?:Instabug)::Surveys[.].*"
-      - "(?:Instabug[.])?Surveys[.](?:show)(?:[.].*)?"
+      - "(?:Instabug)::(?:BugReporting)[.].*"
+      - "(?:Instabug)::(?:CrashReporting)[.].*"
+      - "(?:Instabug)::(?:Surveys)[.].*"
     tags:

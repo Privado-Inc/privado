@@ -10,7 +10,6 @@ sinks:
     domains:
       - "linecorp.com"
     patterns:
-      - "(?:LineSDK)::LoginManager[.].*"
-      - "(?:LineSDK[.])?LoginManager[.](?:shared)(?:[.].*)?"
+      - "(?:LineSDK)::(?:LoginManager)[.].*"
       - "(?:LineSDK[.])?(?:LineSDKAPI)[.].*"
     tags:

@@ -10,5 +10,6 @@ sinks:
     domains:
       - "prebid.org"
     patterns:
-      - "(?:PrebidMobile[.])?(?:Prebid|BannerAdUnit|InterstitialAdUnit|RewardedVideoAdUnit|NativeRequest|Targeting|BannerView|InterstitialRenderingAdUnit)[.].*"
+      - "(?:Prebid)[.].*"
+      - "(?:PrebidMobile)::(?:BannerAdUnit|InterstitialAdUnit|RewardedVideoAdUnit|NativeRequest|Targeting|BannerView|InterstitialRenderingAdUnit)[.].*"
     tags:

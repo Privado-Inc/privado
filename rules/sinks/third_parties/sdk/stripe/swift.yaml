@@ -10,5 +10,6 @@ sinks:
     domains:
       - "stripe.com"
     patterns:
-      - "(?:Stripe(?:PaymentSheet|Payments|Core)?[.])?(?:STP[A-Za-z]+|StripeAPI|PaymentSheet|CustomerSheet|EmbeddedPaymentElement)[.].*"
+      - "(?:STP[A-Za-z]+|StripeAPI)[.].*"
+      - "(?:StripePaymentSheet)::(?:PaymentSheet|CustomerSheet|EmbeddedPaymentElement)[.].*"
     tags:

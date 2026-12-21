@@ -10,5 +10,5 @@ sinks:
     domains:
       - "revenuecat.com"
     patterns:
-      - "(?:RevenueCat[.])?(?:Purchases)[.].*"
+      - "(?:RevenueCat)::(?:Purchases)[.].*"
     tags:

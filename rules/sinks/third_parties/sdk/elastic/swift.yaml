@@ -10,5 +10,6 @@ sinks:
     domains:
       - "elastic.co"
     patterns:
-      - "(?:ElasticApm[.])?(?:ElasticApm|AgentConfigBuilder)[.].*"
+      - "(?:ElasticApm)[.].*"
+      - "(?:ElasticApm)::(?:AgentConfigBuilder)[.].*"
     tags:

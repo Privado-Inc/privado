@@ -10,5 +10,6 @@ sinks:
     domains:
       - "sendbird.com"
     patterns:
-      - "(?:SendbirdChatSDK[.])?(?:SendbirdChat|SendbirdUI|SBDMain|GroupChannel|OpenChannel)[.].*"
+      - "(?:SendbirdChat|SendbirdUI|SBDMain)[.].*"
+      - "(?:SendbirdChatSDK)::(?:GroupChannel|OpenChannel)[.].*"
     tags:

@@ -10,5 +10,6 @@ sinks:
     domains:
       - "estimote.com"
     patterns:
-      - "(?:EstimoteProximitySDK[.])?(?:ProximityObserver|EPXProximityObserver|ESTDeviceManager|ESTBeaconManager|CloudCredentials)[.].*"
+      - "(?:EPXProximityObserver|ESTDeviceManager|ESTBeaconManager)[.].*"
+      - "(?:EstimoteProximitySDK)::(?:ProximityObserver|CloudCredentials)[.].*"
     tags:

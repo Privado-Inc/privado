@@ -6,7 +6,7 @@ sinks:
     domains:
       - couchbase.com
     patterns:
-      - "(?:CouchbaseLiteSwift[.])?(?:Database|Collection)[.](?:document|getDocument)"
+      - "CouchbaseLiteSwift::(?:Database|Collection)[.](?:document|getDocument)"
     tags:
 
   - id: Storages.Couchbase.Write
@@ -14,5 +14,5 @@ sinks:
     domains:
       - couchbase.com
     patterns:
-      - "(?:CouchbaseLiteSwift[.])?(?:Database|Collection)[.](?:saveDocument|deleteDocument|purge|purgeDocument)"
+      - "CouchbaseLiteSwift::(?:Database|Collection)[.](?:saveDocument|deleteDocument|purge|purgeDocument)"
     tags:

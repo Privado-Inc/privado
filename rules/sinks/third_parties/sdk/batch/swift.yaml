@@ -10,6 +10,6 @@ sinks:
     domains:
       - "batch.com"
     patterns:
-      - "Batch[.](?:start|optIn|optOut|optOutAndWipeData)(?:[.].*)?"
+      - "Batch[.](?:optIn|optOut|optOutAndWipeData)(?:[.].*)?"
       - "(?:BatchUser|BatchProfile|BatchPush|BatchMessaging|BatchInboxFetcher|BatchEventAttributes)[.].*"
     tags:

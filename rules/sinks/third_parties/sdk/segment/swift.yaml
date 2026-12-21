@@ -8,7 +8,6 @@ sinks:
   - id: ThirdParties.SDK.Segment.Analytics
     name: Segment Analytics
     patterns:
-      - "(?:Segment)::Analytics[.].*"
-      - "(?:Segment[.])?Analytics[.](?:track|identify|screen|group|alias|flush|reset|shared|setup|openURL|registeredForRemoteNotifications)(?:[.].*)?"
+      - "(?:Segment)::(?:Analytics)[.].*"
       - "(?:SEGAnalytics|SEGAnalyticsConfiguration)[.].*"
     tags:

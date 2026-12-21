@@ -10,7 +10,7 @@ sinks:
       - ".*:<global>[.](?:.*[.])?sqlite3_(?:column_[a-z0-9_]+|step)"
       - "FMDatabase(?:Queue|Pool)?[.](?:executeQuery|stringForQuery|intForQuery|longForQuery|boolForQuery|doubleForQuery|dataForQuery|dateForQuery)"
       - "(?:GRDB[.])?(?:DatabaseQueue|DatabasePool)[.](?:read|unsafeRead)"
-      - "(?:SQLite[.])?Connection[.](?:prepare|pluck|scalar)"
+      - "SQLite::Connection[.](?:prepare|pluck|scalar)"
     tags:
 
   - id: Storages.Android.SQLite.Write
@@ -20,7 +20,7 @@ sinks:
     patterns:
       - ".*:<global>[.](?:.*[.])?sqlite3_(?:exec|bind_[a-z0-9_]+)"
       - "FMDatabase(?:Queue|Pool)?[.](?:executeUpdate|executeStatements)"
-      - "(?:GRDB[.])?Database[.]execute"
+      - "GRDB::Database[.]execute"
       - "(?:GRDB[.])?(?:DatabaseQueue|DatabasePool)[.](?:write|writeWithoutTransaction|barrierWriteWithoutTransaction|inDatabase|inTransaction)"
-      - "(?:SQLite[.])?Connection[.](?:run|execute)"
+      - "SQLite::Connection[.](?:run|execute)"
     tags:

@@ -10,5 +10,6 @@ sinks:
     domains:
       - "here.com"
     patterns:
-      - "(?:heresdk[.])?(?:SDKNativeEngine|SearchEngine|RoutingEngine|LocationEngine)[.].*"
+      - "(?:SDKNativeEngine)[.].*"
+      - "(?:heresdk)::(?:SearchEngine|RoutingEngine|LocationEngine)[.].*"
     tags:

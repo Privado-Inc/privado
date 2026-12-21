@@ -10,6 +10,5 @@ sinks:
     domains:
       - "contentful.com"
     patterns:
-      - "(?:Contentful)::Client[.].*"
-      - "(?:Contentful[.])?Client[.](?:fetchArray|fetchMappedEntries|fetchEntries|fetchAssets|fetchResource)(?:[.].*)?"
+      - "(?:Contentful)::(?:Client)[.].*"
     tags:

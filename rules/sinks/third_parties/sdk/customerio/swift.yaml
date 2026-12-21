@@ -10,5 +10,6 @@ sinks:
     domains:
       - "customer.io"
     patterns:
-      - "(?:CustomerIO|MessagingPush)[.].*"
+      - "(?:CustomerIO)[.].*"
+      - "(?:CioMessagingPushAPN|CioMessagingPushFCM)::(?:MessagingPush)[.].*"
     tags:

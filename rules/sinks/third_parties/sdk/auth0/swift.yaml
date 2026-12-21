@@ -11,6 +11,5 @@ sinks:
       - "auth0.com"
     patterns:
       - "(?:Auth0[.])?(?:Auth0)[.].*"
-      - "(?:Auth0)::CredentialsManager[.].*"
-      - "(?:Auth0[.])?CredentialsManager[.](?:store|credentials|clear|revoke)(?:[.].*)?"
+      - "(?:Auth0)::(?:CredentialsManager)[.].*"
     tags:

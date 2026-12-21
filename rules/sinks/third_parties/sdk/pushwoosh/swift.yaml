@@ -10,5 +10,6 @@ sinks:
     domains:
       - "pushwoosh.com"
     patterns:
-      - "(?:Pushwoosh|PWInAppManager|PushNotificationManager)[.].*"
+      - "(?:Pushwoosh|PWInAppManager)[.].*"
+      - "(?:PushwooshFramework|Pushwoosh)::(?:PushNotificationManager)[.].*"
     tags:

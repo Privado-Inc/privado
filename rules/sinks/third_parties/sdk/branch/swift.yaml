@@ -10,6 +10,7 @@ sinks:
     domains:
       - "branch.io"
     patterns:
-      - "Branch[.](?:getInstance|setIdentity|logout|initSession|setRequestMetadataKey|handleDeepLink|continue|setUserIdentity)(?:[.].*)?"
+      - "(?:BranchSDK)::Branch[.].*"
+      - "Branch[.](?:getInstance|setIdentity|initSession|setRequestMetadataKey|handleDeepLink|setUserIdentity)(?:[.].*)?"
       - "(?:BranchUniversalObject|BranchEvent|BranchLinkProperties|BranchQRCode)[.].*"
     tags:

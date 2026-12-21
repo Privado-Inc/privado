@@ -10,5 +10,8 @@ sinks:
     domains:
       - "adyen.com"
     patterns:
-      - "(?:Adyen(?:DropIn|Session|Card|Networking)?[.])?(?:AdyenSession|DropInComponent|CardComponent|APIClient)[.].*"
+      - "(?:AdyenSession)[.].*"
+      - "(?:AdyenDropIn)::(?:DropInComponent)[.].*"
+      - "(?:AdyenCard)::(?:CardComponent)[.].*"
+      - "(?:AdyenNetworking)::(?:APIClient)[.].*"
     tags:

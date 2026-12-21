@@ -10,7 +10,6 @@ sinks:
     domains:
       - "plaid.com"
     patterns:
-      - "(?:LinkKit)::Plaid[.].*"
-      - "(?:LinkKit[.])?Plaid[.](?:create)(?:[.].*)?"
-      - "(?:LinkKit[.])?(?:LinkTokenConfiguration)[.].*"
+      - "(?:LinkKit)::(?:Plaid)[.].*"
+      - "(?:LinkKit)::(?:LinkTokenConfiguration)[.].*"
     tags:

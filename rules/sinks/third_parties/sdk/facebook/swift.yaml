@@ -10,11 +10,11 @@ sinks:
     domains:
       - "facebook.com"
     patterns:
-      - "(?:FBSDKCoreKit[.])?(?:AppEvents|GraphRequest|GraphRequestConnection|ShareDialog|GameRequestDialog|AEMReporter|FBSDK[A-Za-z]+)[.].*"
-      - "(?:FBSDKLoginKit|FacebookLogin)::LoginManager[.].*"
-      - "(?:FBSDKLoginKit[.])?LoginManager[.](?:logIn|logOut|reauthorizeDataAccess)(?:[.].*)?"
-      - "(?:FBSDKCoreKit|FacebookCore)::ApplicationDelegate[.].*"
-      - "(?:FBSDKCoreKit[.])?ApplicationDelegate[.](?:shared)(?:[.].*)?"
-      - "(?:FBSDKCoreKit|FacebookCore)::Settings[.].*"
-      - "(?:FBSDKCoreKit[.])?Settings[.](?:shared)(?:[.].*)?"
+      - "(?:FBSDK[A-Za-z]+)[.].*"
+      - "(?:FBSDKCoreKit|FacebookCore)::(?:AppEvents|GraphRequest|GraphRequestConnection|AEMReporter)[.].*"
+      - "(?:FBSDKShareKit|FacebookShare)::(?:ShareDialog)[.].*"
+      - "(?:FBSDKGamingServicesKit|FacebookGamingServices)::(?:GameRequestDialog)[.].*"
+      - "(?:FBSDKLoginKit|FacebookLogin)::(?:LoginManager)[.].*"
+      - "(?:FBSDKCoreKit|FacebookCore)::(?:ApplicationDelegate)[.].*"
+      - "(?:FBSDKCoreKit|FacebookCore)::(?:Settings)[.].*"
     tags:

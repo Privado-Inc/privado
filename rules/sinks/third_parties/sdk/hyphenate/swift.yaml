@@ -10,5 +10,5 @@ sinks:
     domains:
       - "hyphenate.com"
     patterns:
-      - "(?:EMClient|AgoraChatClient)[.].*"
+      - "(?:EMClient)[.].*"
     tags:
