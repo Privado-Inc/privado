@@ -3,7 +3,7 @@ exclusions:
     name: Exclude test source code
     patterns:
       - "(?i)(.*/)?[^/]*(Tests|Specs|Mocks?)/.*"
-      - "(?i)(.*/)?[^/]*(Tests|Spec)[.]swift"
+      - "(?i)(.*/)?[^/]*Tests[.]swift"
 
   - id: Exclusions.Swift.Dependencies
     name: Exclude Swift dependency checkouts and build output
@@ -19,7 +19,7 @@ exclusions:
   - id: Exclusions.Swift.Manifest
     name: Exclude Swift package manifests
     patterns:
-      - "(.*/)?Package(@swift-[0-9.]+)?[.]swift"
+      - "^(?!(?:.*/)?Sources/)(?:.*/)?Package(?:@swift-[0-9.]+)?[.]swift$"
 
   - id: Exclusions.Empty
     name: Exclude file which cannot be read
