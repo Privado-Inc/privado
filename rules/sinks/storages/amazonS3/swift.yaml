@@ -1,0 +1,21 @@
+# Sink rules for Amazon S3 from Swift: AWS Amplify Storage, the AWS SDK for iOS
+# (AWSS3, AWSS3TransferUtility), the AWS SDK for Swift (S3Client) and Soto.
+
+sinks:
+  - id: Storages.AmazonS3.Read
+    name: Amazon S3(Read)
+    domains:
+      - aws.amazon.com
+    patterns:
+      - "Amplify[.]Storage[.](?:downloadData|downloadFile|list|getURL)"
+      - "(?:AWSS3TransferUtility|AWSS3|S3Client|SotoS3[.]S3)[.](?:.*[.])?(?:downloadData|downloadToURL|getObject|listObjects|listObjectsV2|headObject)"
+    tags:
+
+  - id: Storages.AmazonS3.Write
+    name: Amazon S3(Write)
+    domains:
+      - aws.amazon.com
+    patterns:
+      - "Amplify[.]Storage[.](?:uploadData|uploadFile|remove)"
+      - "(?:AWSS3TransferUtility|AWSS3|S3Client|SotoS3[.]S3)[.](?:.*[.])?(?:uploadData|uploadFile|uploadUsingMultiPart|putObject|deleteObject|copyObject|createMultipartUpload|uploadPart)"
+    tags:

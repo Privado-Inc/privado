@@ -1,0 +1,25 @@
+# Sink rules for Core Data - https://developer.apple.com/documentation/coredata
+# A context is named by its type (`NSManagedObjectContext.save`), by the container it
+# came from (`NSPersistentContainer.viewContext.save`), or, when it comes from the
+# SwiftUI environment, by the property name (`viewContext.save`).
+
+sinks:
+  - id: Storages.iOS.CoreData.Read
+    name: Core Data(Read)
+    domains:
+      - developer.apple.com
+    patterns:
+      - "(?:CoreData[.])?(?:NSManagedObjectContext|NSPersistent(?:CloudKit)?Container[.](?:viewContext|newBackgroundContext[.]<returnValue>))[.](?:fetch|count|existingObject|object)"
+      - "(?:.*[.])?(?:viewContext|managedObjectContext|backgroundContext)[.](?:fetch|count|existingObject)"
+    tags:
+
+  - id: Storages.iOS.CoreData.Write
+    name: Core Data(Write)
+    domains:
+      - developer.apple.com
+    patterns:
+      - "(?:CoreData[.])?(?:NSManagedObjectContext|NSPersistent(?:CloudKit)?Container[.](?:viewContext|newBackgroundContext[.]<returnValue>))[.](?:save|insert|delete|execute)"
+      - "(?:.*[.])?(?:viewContext|managedObjectContext|backgroundContext)[.](?:save|insert|delete|execute)"
+      - "(?:CoreData[.])?NSManagedObject[.](?:setValue|setPrimitiveValue)"
+      - "(?:CoreData[.])?NSEntityDescription[.]insertNewObject"
+    tags:

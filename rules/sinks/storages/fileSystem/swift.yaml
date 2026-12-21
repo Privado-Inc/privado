@@ -1,0 +1,25 @@
+# Sink rules for files written and read on Apple platforms with Foundation.
+# Writes to the standard error and output handles are console logs (Leakages.Log.Console).
+
+sinks:
+  - id: Storages.iOS.File.Read
+    name: File System(Read)
+    domains:
+      - developer.apple.com
+    patterns:
+      - "(?:Foundation[.])?FileManager[.]default[.](?:contents|contentsOfDirectory)"
+      - "(?:Foundation[.])?FileHandle(?![.]standard(?:Input|Output|Error))(?:[.][A-Za-z_][A-Za-z0-9_]*)?[.](?:readDataToEndOfFile|readToEnd|readData|read|availableData)"
+      - "(?:Foundation[.])?NSKeyedUnarchiver[.](?:unarchiveObject|unarchivedObject)"
+    tags:
+
+  - id: Storages.iOS.File.Write
+    name: File System(Write)
+    domains:
+      - developer.apple.com
+    patterns:
+      - "(?:Foundation[.]|Swift[.])?(?:Data|NSData|String|NSString)[.]write"
+      - "(?:Foundation[.])?FileManager[.]default[.](?:createFile|copyItem|moveItem|replaceItemAt)"
+      - "(?:Foundation[.])?FileHandle(?![.]standard(?:Input|Output|Error))(?:[.][A-Za-z_][A-Za-z0-9_]*)?[.](?:write|writeData|seekToEndOfFile)"
+      - "(?:Foundation[.])?OutputStream[.]write"
+      - "(?:Foundation[.])?NSKeyedArchiver[.]archiveRootObject"
+    tags:

@@ -1,0 +1,21 @@
+# Sink rules for iOS UserDefaults - https://developer.apple.com/documentation/foundation/userdefaults
+# Names follow the receiver: `UserDefaults.standard.set`, `UserDefaults.set` for a suite
+# created with `UserDefaults(suiteName:)`, or `UserDefaults.<staticProperty>.set`.
+
+sinks:
+  - id: Storages.iOS.UserDefaults.Read
+    name: UserDefaults(Read)
+    domains:
+      - developer.apple.com
+    patterns:
+      - "(?:Foundation[.])?UserDefaults(?:[.][A-Za-z_][A-Za-z0-9_]*)?[.](?:string|object|value|data|array|dictionary|stringArray|url|bool|integer|double|float|persistentDomain)"
+    tags:
+
+  - id: Storages.iOS.UserDefaults.Write
+    name: UserDefaults(Write)
+    domains:
+      - developer.apple.com
+    patterns:
+      - "(?:Foundation[.])?UserDefaults(?:[.][A-Za-z_][A-Za-z0-9_]*)?[.](?:set|setValue|setObject|setPersistentDomain|register|removeObject|removePersistentDomain)"
+      - "(?:Foundation[.])?NSUbiquitousKeyValueStore(?:[.]default)?[.](?:set|setValue|setObject|setString|setData|removeObject)"
+    tags:

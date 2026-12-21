@@ -1,0 +1,25 @@
+# Sink rules for Firebase storage on Apple platforms: Cloud Firestore, the Realtime
+# Database and Cloud Storage - https://firebase.google.com/docs/ios/setup
+# Firestore and Storage chains are named after the entry call, such as
+# `Firestore.firestore.<returnValue>.collection.<returnValue>.document.<returnValue>.setData`.
+
+sinks:
+  - id: Storages.Firebase.Read
+    name: Firebase
+    domains:
+      - "firebase.google.com"
+    patterns:
+      - "(?:FirebaseFirestore[.])?(?:Firestore|DocumentReference|CollectionReference|Query)[.](?:.*[.])?(?:getDocument|getDocuments|addSnapshotListener)"
+      - "(?:FirebaseDatabase[.])?(?:Database[.]database|DatabaseReference|DatabaseQuery)[.](?:.*[.])?(?:observe|observeSingleEvent|getData)"
+      - "(?:FirebaseStorage[.])?(?:Storage[.]storage|StorageReference)[.](?:.*[.])?(?:getData|downloadURL|write|listAll)"
+    tags:
+
+  - id: Storages.Firebase.Write
+    name: Firebase
+    domains:
+      - "firebase.google.com"
+    patterns:
+      - "(?:FirebaseFirestore[.])?(?:Firestore|DocumentReference|CollectionReference|WriteBatch)[.](?:.*[.])?(?:setData|addDocument|updateData|delete|setValue)"
+      - "(?:FirebaseDatabase[.])?(?:Database[.]database|DatabaseReference)[.](?:.*[.])?(?:setValue|updateChildValues|removeValue|runTransactionBlock)"
+      - "(?:FirebaseStorage[.])?(?:Storage[.]storage|StorageReference)[.](?:.*[.])?(?:putData|putFile|putDataAsync|putFileAsync|delete|updateMetadata)"
+    tags:

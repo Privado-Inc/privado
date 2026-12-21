@@ -1,0 +1,32 @@
+# Sink rules for the iOS Keychain - https://developer.apple.com/documentation/security/keychain_services
+# Covers the Security framework (SecItem*) and the common Swift wrappers:
+# KeychainSwift, KeychainAccess, SwiftKeychainWrapper, Valet, SimpleKeychain and Locksmith.
+
+sinks:
+  - id: Storages.iOS.Keychain.Read
+    name: Keychain(Read)
+    domains:
+      - developer.apple.com
+    patterns:
+      - ".*:<global>[.](?:.*[.])?SecItemCopyMatching"
+      - "KeychainSwift[.](?:get|getData|getBool)"
+      - "(?:KeychainAccess[.])?Keychain[.](?:get|getString|getData|getAttributes)"
+      - "KeychainWrapper(?:[.]standard)?[.](?:string|data|object|bool|integer|double|float)"
+      - "Valet[.](?:.*[.])?(?:string|object|containsObject)"
+      - "(?:A0)?SimpleKeychain[.](?:string|data|stringForKey|dataForKey)"
+      - "Locksmith[.]loadDataForUserAccount"
+    tags:
+
+  - id: Storages.iOS.Keychain.Write
+    name: Keychain(Write)
+    domains:
+      - developer.apple.com
+    patterns:
+      - ".*:<global>[.](?:.*[.])?SecItem(?:Add|Update|Delete)"
+      - "KeychainSwift[.](?:set|delete|clear)"
+      - "(?:KeychainAccess[.])?Keychain[.](?:set|remove|removeAll)"
+      - "KeychainWrapper(?:[.]standard)?[.](?:set|removeObject|removeAllKeys)"
+      - "Valet[.](?:.*[.])?(?:setString|setObject|removeObject|removeAllObjects)"
+      - "(?:A0)?SimpleKeychain[.](?:set|setString|setData|deleteItem|deleteEntry|deleteAll)"
+      - "Locksmith[.](?:saveData|updateData|deleteDataForUserAccount)"
+    tags:

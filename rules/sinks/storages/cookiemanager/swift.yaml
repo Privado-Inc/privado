@@ -1,0 +1,11 @@
+# Sink rules for cookie storage on Apple platforms: HTTPCookieStorage and the WebKit cookie store.
+
+sinks:
+  - id: Storages.iOS.HTTPCookieStorage
+    name: iOS Cookie Storage
+    domains:
+      - developer.apple.com
+    patterns:
+      - "(?:Foundation[.])?HTTPCookieStorage(?:[.]shared)?[.](?:setCookie|setCookies|cookies|storeCookies|deleteCookie|removeCookies)"
+      - "(?:WebKit[.])?(?:WKHTTPCookieStore|.*[.]httpCookieStore)[.](?:setCookie|getAllCookies|delete|allCookies)"
+    tags:

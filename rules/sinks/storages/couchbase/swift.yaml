@@ -1,0 +1,18 @@
+# Sink rules for Couchbase Lite - https://docs.couchbase.com/couchbase-lite/current/swift/quickstart.html
+
+sinks:
+  - id: Storages.Couchbase.Read
+    name: Couchbase Lite(Read)
+    domains:
+      - couchbase.com
+    patterns:
+      - "(?:CouchbaseLiteSwift[.])?(?:Database|Collection)[.](?:document|getDocument)"
+    tags:
+
+  - id: Storages.Couchbase.Write
+    name: Couchbase Lite(Write)
+    domains:
+      - couchbase.com
+    patterns:
+      - "(?:CouchbaseLiteSwift[.])?(?:Database|Collection)[.](?:saveDocument|deleteDocument|purge|purgeDocument)"
+    tags:
