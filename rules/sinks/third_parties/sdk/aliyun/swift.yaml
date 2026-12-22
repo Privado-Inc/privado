@@ -1,0 +1,18 @@
+#  Sink rule for ThirdParty SDK
+#  The id follows a format : "ThirdParties.SDK.<THIRD_PARTY_ORGANISATION>.<SUB_ORGANISATION_IF_APPLICABLE>"
+#  Swift call names carry no module; these patterns match the vendor's iOS SDK types,
+#  such as `Type.method` or `Type.shared.<returnValue>.method`.
+
+sinks:
+
+  - id: ThirdParties.SDK.Aliyun.ObjectStorageService
+    name: Aliyun Object Storage Service
+    patterns:
+      - "(?:AliyunOSSiOS[.])?(?:OSSClient|OSSPutObjectRequest)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Aliyun.SimpleLogService
+    name: Aliyun Simple Log Service
+    patterns:
+      - "(?:LogProducerClient|LogProducerConfig|AliyunLogProducer)[.].*"
+    tags:

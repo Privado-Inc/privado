@@ -1,0 +1,153 @@
+#  Collection rules for iOS form fields in Swift.
+#  SwiftUI TextField, SecureField and TextEditor calls are matched on the property they are bound to
+#  ($email, $viewModel.phone), or else on their label or prompt. UIKit UITextField and UITextView members
+#  are matched on their name without the control suffix (emailTextField -> email), or else on their placeholder.
+#  Each rule names the source its fields collect in the sourceId tag.
+
+collections:
+  - id: Collections.iOS.Form.Email
+    name: iOS Form Email
+    patterns:
+      - ".*(?i)email.*"
+    tags:
+      sourceId: Data.Sensitive.ContactData.EmailAddress
+
+  - id: Collections.iOS.Form.User
+    name: iOS Form User Account
+    patterns:
+      - ".*(?i)(user|login).*"
+    tags:
+      sourceId: Data.Sensitive.AccountData.AccountID
+
+  - id: Collections.iOS.Form.OrderDetails
+    name: iOS Form Order Details
+    patterns:
+      - "(?i).*((order|shipping|billing|invoice)(subscription|charge)?[^\\s/(;)#|,=!>]{0,5}(number|code|num|no|id))"
+    tags:
+      sourceId: Data.Sensitive.PurchaseData.OrderDetails
+
+  - id: Collections.iOS.Form.FirstName
+    name: iOS Form Personal Characterstics
+    patterns:
+      - "(?i).*((?:first|given)[^\\s/(;)#|,=!>]{0,5}|full)[_]?name"
+    tags:
+      sourceId: Data.Sensitive.PersonalIdentification.FirstName
+
+  - id: Collections.iOS.Form.LastName
+    name: iOS Form Personal Characterstics
+    patterns:
+      - "(?i).*((?:last|sur(?!geon))[^\\s/(;)#|,=!>]{0,5}name)"
+    tags:
+      sourceId: Data.Sensitive.PersonalIdentification.LastName
+
+  - id: Collections.iOS.Form.Address
+    name: iOS Form Address
+    patterns:
+      - ".*(?i)address.*"
+    tags:
+      sourceId: Data.Sensitive.ContactData.Address
+
+  - id: Collections.iOS.Form.PhoneNumber
+    name: iOS Form Phone Number
+    patterns:
+      - ".*(?i)phone.*"
+    tags:
+      sourceId: Data.Sensitive.ContactData.PhoneNumber
+
+  - id: Collections.iOS.Form.ZipCode
+    name: iOS Form Zip Code
+    patterns:
+      - ".*(?i)zip.*"
+    tags:
+      sourceId: Data.Sensitive.ContactData.Address
+
+  - id: Collections.iOS.Form.Password
+    name: iOS Form Password
+    patterns:
+      - ".*(?i)password.*"
+    tags:
+      sourceId: Data.Sensitive.AccountData.AccountPassword
+
+  - id: Collections.iOS.Form.DateofBirth
+    name: iOS Form DateofBirth
+    patterns:
+      - ".*(?i)(?i)(dob|(.*(date[^\\s/(;)#|,=!>]{0,5}of[^\\s/(;)#|,=!>]{0,5}birth|birth[^\\s/(;)#|,=!>]{0,5}(?:day|date|month|year)|birth[-_]{0,2}dt))).*"
+    tags:
+      sourceId: Data.Sensitive.PersonalIdentification.DateofBirth
+
+  - id: Collections.iOS.Form.Age
+    name: iOS Form Age
+    patterns:
+      - "(?i:(?:.*[^a-z])?age(?:[^a-z].*)?)|.*[a-z]Age(?:[^a-z].*)?"
+    tags:
+      sourceId: Data.Sensitive.PersonalIdentification.Age
+
+  - id: Collections.iOS.Form.Gender
+    name: iOS Form Gender
+    patterns:
+      - "(?i)((.*gender)|is[_-]{0,1}male|is[_-]{0,1}female|sex)"
+    tags:
+      sourceId: Data.Sensitive.PersonalIdentification.Gender
+
+  - id: Collections.iOS.Form.Photograph
+    name: iOS Form Photograph
+    patterns:
+      - "(?i).*(?:profile|employee|user)[^\\s/(;)#|,=!>]{0,5}(?:picture|image|pic|photo).*"
+    tags:
+      sourceId: Data.Sensitive.PersonalIdentification.Photograph
+
+  - id: Collections.iOS.Form.Passport
+    name: iOS Form Passport
+    patterns:
+      - ".*(?i)(.*passport[^\\s/(;)#|,=!>]{0,10}(?:no|number|id|expiry|validity|country)).*"
+    tags:
+      sourceId: Data.Sensitive.NationalIdentificationNumbers.Passport
+
+  - id: Collections.iOS.Form.DrivingLicense
+    name: iOS Form DrivingLicense
+    patterns:
+      - ".*(?i)((?:driving|driver)[^\\s/(;)#|,=!>]{0,5}(?:license|lisense|licence)[^\\s/(;)#|,=!>]{0,5}(?:no|number|id)|(?:driving|driver)[^\\s/(;)#|,=!>]{0,5}(?:license|lisense|licence)).*"
+    tags:
+      sourceId: Data.Sensitive.NationalIdentificationNumbers.DrivingLicense
+
+  - id: Collections.iOS.Form.SocialSecurityNumber
+    name: iOS Form SocialSecurityNumber
+    patterns:
+      - ".*(?i)(social[^\\s/(;)#|,=!>]{0,5}security[^\\s/(;)#|,=!>]{0,5}(?:number|no|id)|.*_ssn|ssn).*"
+    tags:
+      sourceId: Data.Sensitive.NationalIdentificationNumbers.SocialSecurityNumber
+
+  - id: Collections.iOS.Form.DisabilityorSpecificCondition
+    name: iOS Form DisabilityorSpecificCondition
+    patterns:
+      - "(?i).*(locomotor[^\\s/(;)#|,=!>]*disability|mental[^\\s/(;)#|,=!>]*illness|cerebral[^\\s/(;)#|,=!>]*palsy|hearing[^\\s/(;)#|,=!>]*impairment|muscular[^\\s/(;)#|,=!>]*dystrophy|multiple[^\\s/(;)#|,=!>]*sclerosis|hiv[^\\s/(;)#|,=!>]*aids|physical[^\\s/(;)#|,=!>]*disability|mental[^\\s/(;)#|,=!>]*disability|alzheimer|thalassemia|hemophilia|autism|cancer|dwarfism|blindness|handicapped|wheelchair|diabetic|dyslexia|epilepsy|schizophrenia|depression|physical[^\\s/(;)#|,=!>]disorder).*"
+    tags:
+      sourceId: Data.Sensitive.HealthData.DisabilityorSpecificCondition
+
+  - id: Collections.iOS.Form.IllnessorMedicalCondition
+    name: iOS Form IllnessorMedicalCondition
+    patterns:
+      - "(?i).*(health[^\\s/(;)#|,=!>]{0,10}record|medical[^\\s/(;)#|,=!>]{0,10}condition|(?:user|person|customer|employee)[^\\s/(;)#|,=!>]{0,10}health|illness[^\\s/(;)#|,=!>]{0,10}(?:record|name|data|type|date))"
+    tags:
+      sourceId: Data.Sensitive.HealthData.IllnessorMedicalCondition
+
+  - id: Collections.iOS.Form.MaternityLeaveDetails
+    name: iOS Form MaternityLeaveDetails
+    patterns:
+      - "(?i).*(maternity[^\\s/(;)#|,=!>]{0,10}leave).*"
+    tags:
+      sourceId: Data.Sensitive.HealthData.MaternityLeaveDetails
+
+  - id: Collections.iOS.Form.PaternityLeaveDetails
+    name: iOS Form PaternityLeaveDetails
+    patterns:
+      - "(?i).*(paternity[^\\s/(;)#|,=!>]{0,10}leave).*"
+    tags:
+      sourceId: Data.Sensitive.HealthData.PaternityLeaveDetails
+
+  - id: Collections.iOS.Form.MedicalCertificates
+    name: iOS Form MedicalCertificates
+    patterns:
+      - "(?i).*(blood[^\\s/(;)#|,=!>]{0,10}report|medical[^\\s/(;)#|,=!>]{0,10}(?:report|test)|medical[^\\s/(;)#|,=!>]{0,10}certificate|blood[^\\s/(;)#|,=!>]{0,10}group).*"
+    tags:
+      sourceId: Data.Sensitive.HealthData.MedicalCertificates

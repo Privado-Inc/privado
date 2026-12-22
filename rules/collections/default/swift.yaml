@@ -1,0 +1,17 @@
+#  Collection rules for Swift server frameworks.
+#  A route call is matched on its full name or on the module-qualified hint Core adds from the file's imports
+#  (Vapor::Application.post, or Vapor 3's Vapor::Router.get), so app types with the same names do not match.
+#  The route's handler is the collection point.
+
+collections:
+  - id: Collections.Vapor
+    name: Vapor Swift Framework
+    patterns:
+      - "Vapor::(?:Application|RoutesBuilder|Routes|Router)(?:[.]routes)?(?:[.](?:grouped|group)[.]<returnValue>)*[.](?:get|post|put|patch|delete|on)"
+    tags:
+
+  - id: Collections.Hummingbird
+    name: Hummingbird Swift Framework
+    patterns:
+      - "Hummingbird::(?:Router|RouterGroup|HBRouterBuilder|HBApplication[.]router)(?:[.]group[.]<returnValue>)*[.](?:get|post|put|patch|delete|head|on)"
+    tags:

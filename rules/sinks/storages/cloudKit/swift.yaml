@@ -1,0 +1,21 @@
+# Sink rules for CloudKit - https://developer.apple.com/documentation/cloudkit
+# Records are stored through a CKDatabase, often reached from a container
+# (`CKContainer.default.<returnValue>.privateCloudDatabase.save`).
+
+sinks:
+  - id: Storages.iOS.CloudKit.Read
+    name: CloudKit(Read)
+    domains:
+      - icloud.com
+    patterns:
+      - "(?:CloudKit[.])?(?:CKDatabase|CKContainer[.](?:.*[.])?(?:private|public|shared)CloudDatabase)[.](?:fetch|records|perform|record|allRecordZones|recordZone)"
+    tags:
+
+  - id: Storages.iOS.CloudKit.Write
+    name: CloudKit(Write)
+    domains:
+      - icloud.com
+    patterns:
+      - "(?:CloudKit[.])?(?:CKDatabase|CKContainer[.](?:.*[.])?(?:private|public|shared)CloudDatabase)[.](?:save|delete|modifyRecords|modifyRecordZones|add)"
+      - ".*:<global>[.](?:.*[.])?CKModifyRecordsOperation"
+    tags:
