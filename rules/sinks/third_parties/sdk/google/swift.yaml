@@ -21,6 +21,15 @@ sinks:
       - "(?:FirebaseInstallations|Firebase)::(?:Installations)[.].*"
       - "(?:FirebaseFunctions|Firebase)::(?:Functions)[.].*"
       - "(?:FirebaseAppCheck|Firebase)::(?:AppCheck)[.].*"
+      - "(?:FirebaseAuth[.]|(?:FirebaseAuth|Firebase)::)User[.](?:updateEmail|updatePassword|updatePhoneNumber|link|reauthenticate|sendEmailVerification|createProfileChangeRequest.*)"
+    tags:
+
+  - id: ThirdParties.SDK.Google.Gemini
+    name: Google Gemini
+    domains:
+      - "ai.google.dev"
+    patterns:
+      - "(?:FirebaseAI|FirebaseAILogic|FirebaseVertexAI|GoogleGenerativeAI)::(?:GenerativeModel|TemplateGenerativeModel|ImagenModel|TemplateImagenModel|Chat|LiveGenerativeModel|LiveSession|FirebaseAI|VertexAI)[.](?:.*[.])?(?:generateContent|generateContentStream|sendMessage|sendMessageStream|countTokens|generateImages|send|sendContent|sendAudioRealtime|sendVideoRealtime|sendTextRealtime|sendFunctionResponses)"
     tags:
 
   - id: ThirdParties.SDK.Google.Crashlytics

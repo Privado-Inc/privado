@@ -17,5 +17,6 @@ sinks:
       - developer.apple.com
     patterns:
       - "(?:Foundation[.])?UserDefaults(?:[.][A-Za-z_][A-Za-z0-9_]*)?[.](?:set|setValue|setObject|setPersistentDomain|register|removeObject|removePersistentDomain)"
+      - "(?:DefaultsKit[.])?Defaults(?:[.]shared)?[.]set"
       - "(?:Foundation[.])?NSUbiquitousKeyValueStore(?:[.]default)?[.](?:set|setValue|setObject|setString|setData|removeObject)"
     tags:

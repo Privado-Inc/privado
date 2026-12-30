@@ -7,5 +7,5 @@ sinks:
       - developer.apple.com
     patterns:
       - "(?:Foundation[.])?HTTPCookieStorage(?:[.]shared)?[.](?:setCookie|setCookies|cookies|storeCookies|deleteCookie|removeCookies)"
-      - "(?:WebKit[.])?(?:WKHTTPCookieStore|.*[.]httpCookieStore)[.](?:setCookie|getAllCookies|delete|allCookies)"
+      - "(?:WebKit[.])?(?:WKHTTPCookieStore|.*[.]httpCookieStore)[.](?:setCookie|getAllCookies|delete|allCookies|deleteCookie)"
     tags:

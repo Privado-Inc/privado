@@ -17,9 +17,10 @@ sinks:
     domains:
       - developer.apple.com
     patterns:
-      - "(?:Foundation[.]|Swift[.])?(?:Data|NSData|String|NSString)[.]write"
+      - "(?:Foundation[.]|Swift[.])?(?:Data|String|NS(?:Mutable)?(?:Data|String|Dictionary|Array))[.]write"
       - "(?:Foundation[.])?FileManager[.]default[.](?:createFile|copyItem|moveItem|replaceItemAt)"
       - "(?:Foundation[.])?FileHandle(?![.]standard(?:Input|Output|Error))(?:[.][A-Za-z_][A-Za-z0-9_]*)?[.](?:write|writeData|seekToEndOfFile)"
       - "(?:Foundation[.])?OutputStream[.]write"
       - "(?:Foundation[.])?NSKeyedArchiver[.]archiveRootObject"
+      - "(?:ZipArchive[.])?(?:SSZipArchive|ZipArchive)[.](?:createZipFile|writeData|writeFile)"
     tags:

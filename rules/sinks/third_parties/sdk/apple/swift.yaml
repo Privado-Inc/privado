@@ -1,0 +1,63 @@
+#  Apple's own ways out of an app.
+sinks:
+  - id: ThirdParties.SDK.Apple.ShareSheet
+    name: Share Sheet
+    domains:
+      - "apple.com"
+    patterns:
+      - "(?:.*:<global>[.](?:.*[.])?|<leavesReceiver>[.]|UIKit[.]|AppKit[.])?(?:UIActivityViewController|NSSharingServicePicker|MFMailComposeViewController|MFMessageComposeViewController)"
+      - "(?:MFMailComposeViewController|MFMessageComposeViewController)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Apple.Watch
+    name: Watch
+    domains:
+      - "apple.com"
+    patterns:
+      - "(?:WatchConnectivity[.])?WCSession(?:[.]default)?[.](?:sendMessage|sendMessageData|updateApplicationContext|transferUserInfo|transferFile|transferCurrentComplicationUserInfo)"
+      - "(?:.*[.])?replyHandler"
+    tags:
+
+  - id: ThirdParties.SDK.Apple.Widget
+    name: Widget
+    domains:
+      - "apple.com"
+    patterns:
+      - "(?:.*:<global>[.](?:.*[.])?|<leavesReceiver>[.]|WidgetKit[.])?Timeline"
+    tags:
+
+  - id: ThirdParties.SDK.Apple.Siri
+    name: Siri
+    domains:
+      - "apple.com"
+    patterns:
+      - "(?:.*:<global>[.](?:.*[.])?|<leavesReceiver>[.]|Intents[.])?(?:INSendMessageIntent|INInteraction|INObjectCollection)"
+      - "(?:Intents[.])?INInteraction[.]donate"
+    tags:
+
+  - id: ThirdParties.SDK.Apple.Notifications
+    name: Notifications
+    domains:
+      - "apple.com"
+    patterns:
+      - "(?:UserNotifications[.])?UNUserNotificationCenter(?:[.]current)?(?:[.]<returnValue>)?[.]add"
+      - "(?:.*[.])?contentHandler"
+    tags:
+
+  - id: ThirdParties.SDK.Apple.OpenURL
+    name: Open URL
+    domains:
+      - "apple.com"
+    patterns:
+      - "(?:UIKit[.])?UIApplication(?:[.]shared)?[.]open"
+      - "(?:AppKit[.])?NSWorkspace(?:[.]shared)?[.]open"
+    tags:
+
+  - id: ThirdParties.SDK.Apple.AppStoreAccount
+    name: App Store Account
+    domains:
+      - "apple.com"
+    patterns:
+      - "(?:ApplePackage[.])?(?:Authenticator|Purchase|Searcher|Lookup)[.](?:authenticate|rotatePasswordToken|purchase|search|lookup)"
+      - "(?:ApplePackage::)(?:Authenticator|Purchase|Searcher|Lookup)[.].*"
+    tags:

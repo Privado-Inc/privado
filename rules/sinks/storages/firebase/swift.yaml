@@ -19,7 +19,7 @@ sinks:
     domains:
       - "firebase.google.com"
     patterns:
-      - "(?:FirebaseFirestore[.])?(?:Firestore|DocumentReference|CollectionReference|WriteBatch)[.](?:.*[.])?(?:setData|addDocument|updateData|delete|setValue)"
+      - "(?:FirebaseFirestore[.])?(?:Firestore|DocumentReference|CollectionReference|WriteBatch|Transaction)[.](?:.*[.])?(?:setData|addDocument|updateData|delete|setValue)"
       - "(?:FirebaseDatabase[.])?(?:Database[.]database|DatabaseReference)[.](?:.*[.])?(?:setValue|updateChildValues|removeValue|runTransactionBlock)"
       - "(?:FirebaseStorage[.])?(?:Storage[.]storage|StorageReference)[.](?:.*[.])?(?:putData|putFile|putDataAsync|putFileAsync|delete|updateMetadata)"
     tags:

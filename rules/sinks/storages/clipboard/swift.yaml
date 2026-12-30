@@ -1,0 +1,11 @@
+sinks:
+  - id: Storages.iOS.Clipboard.Write
+    name: Clipboard
+    domains:
+      - developer.apple.com
+    patterns:
+      - "(?:UIKit[.])?UIPasteboard(?:[.]general)?[.](?:strings?|urls?|images?|items|itemProviders)[.]setter"
+      - "(?:UIKit[.])?UIPasteboard(?:[.]general)?[.](?:setValue|setData|setItems|setItemProviders|addItems|setObjects)"
+      - "(?:AppKit[.])?NSPasteboard(?:[.]general)?[.](?:setString|setData|setPropertyList|writeObjects)"
+      - ".*:<global>[.](?:.*[.])?(?:NSPasteboard|UIPasteboard)[.](?:setString|setData|writeObjects|setValue)"
+    tags:
