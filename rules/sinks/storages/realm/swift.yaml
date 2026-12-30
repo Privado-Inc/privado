@@ -1,0 +1,18 @@
+# Sink rules for Realm (RealmSwift) - https://www.mongodb.com/docs/atlas/device-sdks/sdk/swift/
+
+sinks:
+  - id: Storages.Realm.Read
+    name: Realm(Read)
+    domains:
+      - realm.io
+    patterns:
+      - "(?:RealmSwift[.])?Realm[.](?:objects|object|dynamicObjects|dynamicObject)"
+    tags:
+
+  - id: Storages.Realm.Write
+    name: Realm(Write)
+    domains:
+      - realm.io
+    patterns:
+      - "(?:RealmSwift[.])?Realm[.](?:add|create|delete|deleteAll|dynamicCreate|writeCopy)"
+    tags:

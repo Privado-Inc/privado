@@ -1,0 +1,204 @@
+# Data in Swift apps, by the names that Swift code and Apple's libraries use.
+# Rules with the id of a shared rule add their patterns to it, for Swift only.
+sources:
+
+  # ---- labels that exist already ----
+  - id: Data.Sensitive.AccountData.AccountID
+    name: Account ID
+    category: Account Data
+    isSensitive: False
+    sensitivity: medium
+    patterns:
+      - "[$_]?(?:uid|(?:account|user|person|customer)Identifier|directoryServicesIdentifier|dsid|appleI[dD])"
+      - "(?:.*User|.*Account|.*Patient|(?:User|Player|Person|Member|Health|Account)Profile)[.]id"
+      - ".*[.]set[uU]ser(?:I[dD]|Identifier)[(]_"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.AccountData.AccountName
+    name: Account Name
+    category: Account Data
+    isSensitive: False
+    sensitivity: medium
+    patterns:
+      - "[$_]?(?:new|user|current)DisplayName"
+      - "[A-Za-z0-9_]*(?:Password|Credentials?|Login|Token|Otp|OTP|Secret)[.](?:account|login)(?:Name)?"
+      - "(?:.*User|.*Account|.*Person|(?:User|Player|Person|Member|Account)Profile)[.]displayName"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.OnlineIdentifiers.DeviceIdentifier
+    name: Device Identifier
+    category: Online Identifiers
+    isSensitive: False
+    sensitivity: medium
+    patterns:
+      - "[$_]?(?:.*[dD]eviceIdentifier|(?:fcm|apns|push|registration)Token|installationI[dD])"
+      - "UIDevice[.](?:identifierForVendor|name)"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.OnlineIdentifiers.AdvertisingIdentifiers
+    name: Advertising Identifiers
+    category: Online Identifiers
+    isSensitive: False
+    sensitivity: medium
+    patterns:
+      - "identifierForVendor|advertisingIdentifier"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.UsageData.SearchHistory
+    name: Search History
+    category: Usage Data
+    isSensitive: False
+    sensitivity: medium
+    patterns:
+      - "[$_]?search(?:Text|Term|Query|Key|Keyword|String|Input)"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.PersonalIdentification.Photograph
+    name: Photograph
+    category: Personal Identification
+    isSensitive: False
+    sensitivity: medium
+    patterns:
+      - "[$_]?(?:(?:selected|picked|input|captured)(?:Photo|Image)s?(?:Items?|Data)?|photoURL|avatar(?:Image|Data|URL)?)"
+      - "(?:PHPickerResult|PhotosPickerItem)[.]self"
+      - "TextField[.]PhotoURL"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.UserContentData.EmailsorTextMessages
+    name: Emails or Text Messages
+    category: User Content Data
+    isSensitive: False
+    sensitivity: medium
+    patterns:
+      - "[$_]?(?:message|sms|chat|notification)(?:Text|Body|Content|s)"
+      - "UN(?:Mutable)?NotificationContent[.](?:title|subtitle|body|userInfo)"
+      - "(?:.*Message)[.](?:body|text|title|subtitle|content|markdown)"
+      - "AppIntent[.](?:body|message|text)"
+    tags:
+      law: GDPR
+
+  # ---- proposed new labels ----
+  - id: Data.Sensitive.AccountData.AccessTokensAndKeys
+    name: Access Tokens and Keys
+    category: Account Data
+    isSensitive: True
+    sensitivity: high
+    patterns:
+      - "(?i)[$_]?(?:.*(?:access|id|identity|auth|refresh|session|password|bearer|customauth)[_]?tokens?(?:string)?|.*api[_]?(?:key|secret|token)(?:fieldtext|text)?|.*(?:secret|private|encryption)[_]?key|.*passphrase|authorizationcode|(?:otp|totp|client|shared|app)?_?secret)"
+      - "(?:.*Server|.*Device|.*Crypto.*|.*Encrypt.*|.*Credentials?)[.](?:key|secret|token)"
+      - "(?i)TextField[.](?:key|enterkey|token)"
+      - ".*[(](?:with)?(?:[cC]ustom|[aA]ccess|[iI][dD]|[rR]efresh)Token"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.AccountData.OneTimeCode
+    name: One-time Code
+    category: Account Data
+    isSensitive: True
+    sensitivity: high
+    patterns:
+      - "(?i)[$_]?(?:.*otp(?:code|url|secret)?|(?:verification|sms|totp|twofactor|2fa|security|login)code)"
+      - "(?:OneTimePassword[.])?Token[.]currentPassword"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.HealthData.HealthMeasurements
+    name: Health Measurements
+    category: Health Data
+    isSensitive: True
+    sensitivity: high
+    patterns:
+      - "(?i)[$_]?(?:.*(?:glucose|insulin|bolus|carb|heartrate|bloodpressure|stepcount|bodymass)(?:s|amount|value|level|input|samples?|entries|fieldtext)?|amountIn(?:Units|Grams))"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.UserContentData.WrittenText
+    name: Written Text
+    category: User Content Data
+    isSensitive: False
+    sensitivity: medium
+    patterns:
+      - "[$_]?(?:(?:user|chat|ai|image)[pP]rompt(?:Text)?|promptText|user(?:Input|Text)|comment(?:Text|Field)|(?:post|note|review|feedback)(?:Text|Body|Content))"
+      - "TextField[.](?i)(?:adda?|new|your|typea?|writea?)?(?:comment|message|prompt|note|feedback)"
+      - ".*[.]generate(?:Content|ContentStream|Images?|Text)[(](?:_|prompt)"
+      - "[$_]?(?:new)?[pP]ost(?:Title|Body)"
+      - "(?:body|title|comment|message)(?:TextView|TextField|Field)"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.UsageData.SavedContent
+    name: Saved Content
+    category: Usage Data
+    isSensitive: False
+    sensitivity: medium
+    patterns:
+      - "(?i)[$_]?(?:wishlist|watchlist|seenlist|favou?rites?|bookmarks?|savedDiscoverFilters)"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.UsageData.ProductInteractions
+    name: Product Interactions
+    category: Usage Data
+    isSensitive: False
+    sensitivity: medium
+    patterns:
+      - "(?:.*[.])?Analytics[.](?:logEvent|setUserProperty)[(]_"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.LocationData.CountryOrRegion
+    name: Country or Region
+    category: Location Data
+    isSensitive: False
+    sensitivity: low
+    patterns:
+      - "[$_]?(?:region|regionCode|countryCode|searchRegion)"
+      - "Locale[.](?:region|regionCode)"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.PersonalIdentification.FirstName
+    name: First Name
+    category: Personal Identification
+    isSensitive: False
+    sensitivity: medium
+    patterns:
+      - "TextField[.](?i)(?:(?:your|full|patient|display|user)?name)"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.AccountData.LanguagePreferences
+    name: Language Preferences
+    category: Account Data
+    isSensitive: False
+    sensitivity: medium
+    patterns:
+      - "Locale[.]preferredLanguages"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.AudioVisualAndSensoryData.AudioRecordings
+    name: Audio Recordings
+    category: Audio, Visual and Sensory Data
+    isSensitive: True
+    sensitivity: high
+    patterns:
+      - "AVAudioPCMBuffer[.]self"
+    tags:
+      law: GDPR
+
+  - id: Data.Sensitive.ContactData.EmailAddress
+    name: Email Address
+    category: Contact Data
+    isSensitive: False
+    sensitivity: medium
+    patterns:
+      - "(?i)[$_]?.*(?:mail|alias|sender|recipient|replyto|reply_to)_?address"
+    tags:
+      law: GDPR

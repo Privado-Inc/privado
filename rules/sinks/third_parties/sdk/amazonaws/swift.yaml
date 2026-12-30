@@ -1,0 +1,126 @@
+#  Sink rule for ThirdParty SDK
+#  The id follows a format : "ThirdParties.SDK.<THIRD_PARTY_ORGANISATION>.<SUB_ORGANISATION_IF_APPLICABLE>"
+#  Swift call names carry no module; these patterns match the vendor's iOS SDK types,
+#  such as `Type.method` or `Type.shared.<returnValue>.method`.
+
+sinks:
+
+  - id: ThirdParties.SDK.Amazonaws.Amplify
+    name: Amazonaws Amplify
+    patterns:
+      - "(?:Amplify[.])?Amplify[.](?!Storage[.]).*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.CognitoIdentity
+    name: Amazonaws Cognito Identity
+    patterns:
+      - "(?:AWSMobileClient|AWSCognitoIdentityUserPool|AWSCognitoIdentityUser|AWSCognitoCredentialsProvider|AWSCognitoAuth)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.Pinpoint
+    name: Amazonaws Pinpoint
+    patterns:
+      - "(?:AWSPinpoint[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.Kinesis
+    name: Amazon AWS Kinesis
+    patterns:
+      - "(?:AWSKinesis(?!VideoWebRTC)[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.KinesisDataFirehose
+    name: Amazon AWS Kinesis Firehose
+    patterns:
+      - "(?:AWSFirehose[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.Lambda
+    name: Amazonaws Lambda
+    patterns:
+      - "(?:AWSLambda[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.SimpleNotificationService
+    name: Amazonaws Simple Notification Service
+    patterns:
+      - "(?:AWSSNS[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.SQS
+    name: Amazonaws SQS
+    patterns:
+      - "(?:AWSSQS[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.Polly
+    name: Amazonaws Polly
+    patterns:
+      - "(?:AWSPolly[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.Rekognition
+    name: Amazonaws Rekognition
+    patterns:
+      - "(?:AWSRekognition[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.Translate
+    name: Amazonaws Translate
+    patterns:
+      - "(?:AWSTranslate[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.Comprehend
+    name: Amazonaws Comprehend
+    patterns:
+      - "(?:AWSComprehend[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.Textract
+    name: Amazonaws Textract
+    patterns:
+      - "(?:AWSTextract[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.Transcribe
+    name: Amazonaws Transcribe
+    patterns:
+      - "(?:AWSTranscribe[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.LexRuntime
+    name: Amazonaws Lex Runtime
+    patterns:
+      - "(?:AWSLex[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.IoT
+    name: Amazonaws IoT
+    patterns:
+      - "(?:AWSIoT[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.AppSync
+    name: Amazonaws AppSync
+    patterns:
+      - "(?:AWSAppSync[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.SimpleEmailService
+    name: Amazonaws Simple Email Service
+    patterns:
+      - "(?:AWSSES[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.CloudWatchLogs
+    name: Amazonaws CloudWatch Logs
+    patterns:
+      - "(?:AWSLogs[A-Za-z]*)[.].*"
+    tags:
+
+  - id: ThirdParties.SDK.Amazonaws.SimpleDB
+    name: Amazonaws SimpleDB
+    patterns:
+      - "(?:AWSSimpleDB[A-Za-z]*)[.].*"
+    tags:

@@ -1,0 +1,9 @@
+sinks:
+  - id: ThirdParties.SDK.Nightscout
+    name: Nightscout
+    domains:
+      - "nightscout.github.io"
+    patterns:
+      - "(?:NightscoutKit[.])?NightscoutClient[.].*"
+      - "(?:.*:<global>[.](?:.*[.])?)NightscoutClient"
+    tags:

@@ -1,0 +1,23 @@
+# Sink rules for SwiftData - https://developer.apple.com/documentation/swiftdata
+# A context is named by its type (`ModelContext.insert`), by its container
+# (`ModelContainer.mainContext.insert`), or, when it comes from the SwiftUI
+# environment, by the property name (`modelContext.insert`).
+
+sinks:
+  - id: Storages.iOS.SwiftData.Read
+    name: SwiftData(Read)
+    domains:
+      - developer.apple.com
+    patterns:
+      - "(?:SwiftData[.])?(?:ModelContext|ModelContainer[.]mainContext)[.](?:fetch|fetchCount|fetchIdentifiers|model|registeredModel)"
+      - "(?:.*[.])?modelContext[.](?:fetch|fetchCount|fetchIdentifiers)"
+    tags:
+
+  - id: Storages.iOS.SwiftData.Write
+    name: SwiftData(Write)
+    domains:
+      - developer.apple.com
+    patterns:
+      - "(?:SwiftData[.])?(?:ModelContext|ModelContainer[.]mainContext)[.](?:insert|delete|save|transaction)"
+      - "(?:.*[.])?modelContext[.](?:insert|delete|save|transaction)"
+    tags:

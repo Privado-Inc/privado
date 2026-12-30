@@ -1,0 +1,26 @@
+# Sink rules for SQLite on Apple platforms: the C API, FMDB, GRDB and SQLite.swift.
+# https://www.sqlite.org/cintro.html
+
+sinks:
+  - id: Storages.Android.SQLite.Read
+    name: SQLite(Read)
+    domains:
+      - sqlite.org
+    patterns:
+      - ".*:<global>[.](?:.*[.])?sqlite3_(?:column_[a-z0-9_]+|step)"
+      - "FMDatabase(?:Queue|Pool)?[.](?:executeQuery|stringForQuery|intForQuery|longForQuery|boolForQuery|doubleForQuery|dataForQuery|dateForQuery)"
+      - "(?:GRDB[.])?(?:DatabaseQueue|DatabasePool)[.](?:read|unsafeRead)"
+      - "SQLite::Connection[.](?:prepare|pluck|scalar)"
+    tags:
+
+  - id: Storages.Android.SQLite.Write
+    name: SQLite(Write)
+    domains:
+      - sqlite.org
+    patterns:
+      - ".*:<global>[.](?:.*[.])?sqlite3_(?:exec|bind_[a-z0-9_]+)"
+      - "FMDatabase(?:Queue|Pool)?[.](?:executeUpdate|executeStatements)"
+      - "GRDB::Database[.]execute"
+      - "(?:GRDB[.])?(?:DatabaseQueue|DatabasePool)[.](?:write|writeWithoutTransaction|barrierWriteWithoutTransaction|inDatabase|inTransaction)"
+      - "SQLite::Connection[.](?:run|execute)"
+    tags:

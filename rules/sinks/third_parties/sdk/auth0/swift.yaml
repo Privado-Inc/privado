@@ -1,0 +1,15 @@
+#  Sink rule for ThirdParty SDK
+#  The id follows a format : "ThirdParties.SDK.<THIRD_PARTY_ORGANISATION>.<SUB_ORGANISATION_IF_APPLICABLE>"
+#  Swift call names carry no module; these patterns match the vendor's iOS SDK types,
+#  such as `Type.method` or `Type.shared.<returnValue>.method`.
+
+sinks:
+
+  - id: ThirdParties.SDK.Auth0
+    name: Auth0
+    domains:
+      - "auth0.com"
+    patterns:
+      - "(?:Auth0[.])?(?:Auth0)[.].*"
+      - "(?:Auth0)::(?:CredentialsManager)[.].*"
+    tags:
